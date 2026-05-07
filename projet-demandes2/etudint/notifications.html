@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Notifications</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/espace.css"><link rel="stylesheet" href="../css/rtl.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container espace">
+  <h1 data-i18n="etu.notif.title">Notifications</h1>
+  <div id="notifs" class="notif-list"></div>
+</main>
+<script src="../js/i18n.js"></script><script src="../js/data.js"></script>
+<script src="../js/auth.js"></script><script src="../js/main.js"></script>
+<script src="../js/etudiant.js"></script>
+<script>Etudiant.protect(); Etudiant.renderHeader(); Etudiant.renderNotifs();</script>
+</body></html>

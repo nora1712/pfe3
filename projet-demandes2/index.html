@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMMTO — Plateforme de gestion des demandes administratives</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+
+<!-- Bandeau supérieur -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span data-i18n="topbar.ministry">République Algérienne Démocratique et Populaire — Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</span>
+    <div class="lang-switch">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ar">عربية</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header principal -->
+<header class="main-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="img/logo-ummto.png" alt="UMMTO" class="logo">
+      <div class="brand-text">
+        <strong>Université Mouloud Mammeri</strong>
+        <span>Tizi-Ouzou</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="active" data-i18n="nav.home">Accueil</a>
+      <a href="#presentation" data-i18n="nav.about">Présentation</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#procedure" data-i18n="nav.procedure">Procédure</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="login.html" class="btn-login" data-i18n="nav.login">Espace personnel</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-slider">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')"></div>
+  </div>
+  <div class="hero-overlay">
+    <div class="container">
+      <h1 data-i18n="hero.title">Plateforme de gestion des demandes administratives</h1>
+      <p data-i18n="hero.subtitle">Un service numérique au profit des étudiants de l'Université Mouloud Mammeri de Tizi-Ouzou. Soumettez, suivez et recevez vos documents administratifs en ligne.</p>
+      <a href="login.html" class="btn-primary" data-i18n="hero.cta">Accéder à mon espace</a>
+    </div>
+  </div>
+</section>
+
+<!-- Présentation -->
+<section id="presentation" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="present.title">Présentation du service</h2>
+    <div class="section-divider"></div>
+    <p class="section-text" data-i18n="present.text">
+      Dans le cadre de la modernisation des services universitaires, l'UMMTO met à disposition de ses étudiants une plateforme dédiée au traitement dématérialisé des demandes administratives. Ce service permet de réduire les déplacements, d'accélérer le traitement des dossiers et d'assurer une meilleure traçabilité des demandes formulées auprès des services de scolarité.
+    </p>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" data-i18n="services.title">Documents et attestations disponibles</h2>
+    <div class="section-divider"></div>
+    <div class="grid-cards">
+      <article class="card-doc">
+        <h3 data-i18n="services.s1.t">Certificat de scolarité</h3>
+        <p data-i18n="services.s1.d">Document attestant l'inscription régulière de l'étudiant pour l'année universitaire en cours.</p>
+      </article>
+      <article class="card-doc">
+        <h3 data-i18n="services.s2.t">Relevé de notes</h3>
+        <p data-i18n="services.s2.d">Relevé officiel des notes obtenues par semestre, signé par le service de scolarité.</p>
+      </article>
+      <article class="card-doc">
+        <h3 data-i18n="services.s3.t">Attestation de réussite</h3>
+        <p data-i18n="services.s3.d">Document délivré aux étudiants ayant validé l'année universitaire.</p>
+      </article>
+      <article class="card-doc">
+        <h3 data-i18n="services.s4.t">Diplôme provisoire</h3>
+        <p data-i18n="services.s4.d">Attestation provisoire en attendant la délivrance du diplôme définitif.</p>
+      </article>
+      <article class="card-doc">
+        <h3 data-i18n="services.s5.t">Attestation d'inscription</h3>
+        <p data-i18n="services.s5.d">Justificatif d'inscription destiné aux administrations et organismes externes.</p>
+      </article>
+      <article class="card-doc">
+        <h3 data-i18n="services.s6.t">Convention de stage</h3>
+        <p data-i18n="services.s6.d">Document officiel encadrant les stages obligatoires en entreprise.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Procédure -->
+<section id="procedure" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="proc.title">Procédure de demande</h2>
+    <div class="section-divider"></div>
+    <ol class="steps">
+      <li><span class="step-num">1</span><div><h4 data-i18n="proc.s1.t">Authentification</h4><p data-i18n="proc.s1.d">Connectez-vous à votre espace personnel à l'aide de votre matricule du baccalauréat et du mot de passe communiqué.</p></div></li>
+      <li><span class="step-num">2</span><div><h4 data-i18n="proc.s2.t">Soumission</h4><p data-i18n="proc.s2.d">Sélectionnez le type de document souhaité, renseignez le motif et soumettez votre demande.</p></div></li>
+      <li><span class="step-num">3</span><div><h4 data-i18n="proc.s3.t">Traitement</h4><p data-i18n="proc.s3.d">Le service administratif examine votre demande dans les meilleurs délais.</p></div></li>
+      <li><span class="step-num">4</span><div><h4 data-i18n="proc.s4.t">Téléchargement</h4><p data-i18n="proc.s4.d">Une fois traitée, vous recevez une notification et pouvez télécharger votre document depuis votre espace.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="container footer-grid">
+    <div>
+      <h4 data-i18n="footer.links">Liens utiles</h4>
+      <ul>
+        <li><a href="#">Ministère de l'Enseignement Supérieur</a></li>
+        <li><a href="#">Direction Générale de la Recherche Scientifique</a></li>
+        <li><a href="#">Algerian Research Network</a></li>
+        <li><a href="#">CERIST</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.lib">Bibliothèques numériques</h4>
+      <ul>
+        <li><a href="#">Techniques de l'Ingénieur</a></li>
+        <li><a href="#">Système National de Documentation en Ligne</a></li>
+        <li><a href="#">Maghreb Virtual Science Library</a></li>
+        <li><a href="#">Science Direct</a></li>
+      </ul>
+    </div>
+    <div id="contact">
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <ul>
+        <li>Université Mouloud Mammeri de Tizi-Ouzou</li>
+        <li>+213 026.11.56.51</li>
+        <li>univ_tizi@ummto.dz</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© 2026 — Projet académique de fin d'études — Licence Informatique — UMMTO</div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

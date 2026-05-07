@@ -1,0 +1,10 @@
+html[dir="rtl"]{font-family:"Traditional Arabic","Amiri",Georgia,serif}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .header-inner,
+html[dir="rtl"] .topbar-inner,
+html[dir="rtl"] .footer-grid{direction:rtl}
+html[dir="rtl"] .main-nav a{border-bottom:3px solid transparent}
+html[dir="rtl"] .steps li{border-left:1px solid var(--bord);border-right:4px solid var(--bleu)}
+html[dir="rtl"] .card-doc{border-top:4px solid var(--bleu)}
+html[dir="rtl"] .notif-item{border-left:1px solid var(--bord);border-right:4px solid var(--bleu)}
+html[dir="rtl"] .data-table th,html[dir="rtl"] .data-table td{text-align:right}

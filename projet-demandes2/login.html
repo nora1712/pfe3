@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Connexion — UMMTO</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/rtl.css">
+</head>
+
+
+<body class="page-login">
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span data-i18n="topbar.ministry">République Algérienne Démocratique et Populaire — Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</span>
+    <div class="lang-switch">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ar">عربية</button>
+    </div>
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="img/logo-ummto.png" alt="UMMTO" class="logo">
+      <div class="brand-text"><strong>Université Mouloud Mammeri</strong><span>Tizi-Ouzou</span></div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" data-i18n="nav.home">Accueil</a>
+    </nav>
+  </div>
+</header>
+
+<main class="login-wrap">
+  <div class="login-card">
+    <div class="login-tabs">
+      <button class="tab active" data-tab="etudiant" data-i18n="login.tab1">Espace Étudiant</button>
+      <button class="tab" data-tab="admin" data-i18n="login.tab2">Espace Administrateur</button>
+    </div>
+
+    <div class="login-body">
+
+      <!-- Étudiant -->
+      <form id="form-etu" class="login-form active" autocomplete="off">
+        <h2 data-i18n="login.etu.title">Portail Étudiant</h2>
+        <p class="muted" data-i18n="login.etu.help">Identifiant : matricule du baccalauréat (ex : 202531056999) — Mot de passe communiqué lors de l'inscription.</p>
+        <label data-i18n="login.matricule">Matricule du baccalauréat</label>
+        <input type="text" id="etu-mat" required placeholder="2025XXXXXXXX">
+        <label data-i18n="login.password">Mot de passe</label>
+        <input type="password" id="etu-pwd" required>
+        <button type="submit" class="btn-primary" data-i18n="login.connect">Se connecter</button>
+        <p class="error" id="err-etu"></p>
+        <p class="info-box" data-i18n="login.etu.note">La création de compte n'est pas autorisée. Vos identifiants sont générés automatiquement à partir des informations transmises par le service des inscriptions.</p>
+      </form>
+
+      <!-- Admin -->
+      <form id="form-adm" class="login-form" autocomplete="off">
+        <h2 data-i18n="login.adm.title">Portail Administrateur</h2>
+        <p class="muted" data-i18n="login.adm.help">Identifiant et mot de passe fournis par le service informatique.</p>
+        <label data-i18n="login.adm.id">Identifiant administrateur</label>
+        <input type="text" id="adm-id" required>
+        <label data-i18n="login.password">Mot de passe</label>
+        <input type="password" id="adm-pwd" required>
+        <button type="submit" class="btn-primary" data-i18n="login.connect">Se connecter</button>
+        <p class="error" id="err-adm"></p>
+      </form>
+
+    </div>
+  </div>
+
+  <aside class="login-side">
+    <h3 data-i18n="login.demo.title">Comptes de démonstration</h3>
+    <p data-i18n="login.demo.intro">Pour tester la plateforme :</p>
+    <h4>Étudiants</h4>
+    <table class="demo-table">
+      <tr><th>Matricule</th><th>Mot de passe</th><th>Profil</th></tr>
+      <tr><td>202531056999</td><td>etu2025</td><td>L3 Informatique</td></tr>
+      <tr><td>202435014252</td><td>etu2024</td><td>L2 Mathématiques</td></tr>
+      <tr><td>202336018745</td><td>etu2023</td><td>L1 Physique</td></tr>
+      <tr><td>202531099001</td><td>etu2025</td><td>L3 Génie Civil</td></tr>
+      <tr><td>202435027889</td><td>etu2024</td><td>L2 Droit</td></tr>
+    </table>
+    <h4>Administrateurs</h4>
+    <table class="demo-table">
+      <tr><th>ID</th><th>Mot de passe</th><th>Service</th></tr>
+      <tr><td>admin.scolarite</td><td>admin2026</td><td>Scolarité Centrale</td></tr>
+      <tr><td>admin.info</td><td>admin2026</td><td>Faculté Informatique</td></tr>
+    </table>
+  </aside>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+
+
+<script>
+// Onglets
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.login-form').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab==='etudiant'?'form-etu':'form-adm').classList.add('active');
+});
+// Soumission étudiant
+document.getElementById('form-etu').onsubmit = e => {
+  e.preventDefault();
+  const r = Auth.loginEtudiant(etu_mat.value.trim(), etu_pwd.value);
+  if(r.ok) location.href='etudiant/dashboard.html';
+  else err_etu.textContent = r.msg;
+};
+document.getElementById('form-adm').onsubmit = e => {
+  e.preventDefault();
+  const r = Auth.loginAdmin(adm_id.value.trim(), adm_pwd.value);
+  if(r.ok) location.href='admin/dashboard.html';
+  else err_adm.textContent = r.msg;
+};
+</script>
+
+
+</body>
+</html>

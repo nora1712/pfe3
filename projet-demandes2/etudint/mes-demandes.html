@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Mes demandes</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/espace.css"><link rel="stylesheet" href="../css/rtl.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container espace">
+  <h1 data-i18n="etu.list.title">Mes demandes</h1>
+  <div class="filters">
+    <select id="f-etat"><option value="">Tous les états</option><option>En attente</option><option>En cours</option><option>Traitée</option><option>Refusée</option></select>
+  </div>
+  <table class="data-table" id="tbl-demandes"></table>
+</main>
+<script src="../js/i18n.js"></script><script src="../js/data.js"></script>
+<script src="../js/auth.js"></script><script src="../js/main.js"></script>
+<script src="../js/etudiant.js"></script>
+<script>Etudiant.protect(); Etudiant.renderHeader(); Etudiant.renderMesDemandes();
+f_etat.onchange = ()=>Etudiant.renderMesDemandes(f_etat.value);</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Demandes — Administrateur</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/espace.css"><link rel="stylesheet" href="../css/rtl.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container espace">
+  <h1>Gestion des demandes</h1>
+
+  <div class="filters filters-grid">
+    <input id="f-search" placeholder="Matricule, nom ou prénom...">
+    <select id="f-type"><option value="">Tous les types</option></select>
+    <select id="f-dep"><option value="">Tous les départements</option></select>
+    <select id="f-annee"><option value="">Toutes les années</option><option>L1</option><option>L2</option><option>L3</option></select>
+    <select id="f-etat"><option value="">Tous les états</option><option>En attente</option><option>En cours</option><option>Traitée</option><option>Refusée</option></select>
+    <select id="f-tri"><option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option></select>
+  </div>
+
+  <table class="data-table" id="adm-demandes"></table>
+
+  <!-- Modal traitement -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Traitement de la demande <span id="m-num"></span></h3>
+      <div id="m-info"></div>
+      <label>Nouvel état</label>
+      <select id="m-etat"><option>En attente</option><option>En cours</option><option>Traitée</option><option>Refusée</option></select>
+      <label>Réponse à l'étudiant</label>
+      <textarea id="m-rep" rows="3"></textarea>
+      <label>Document à joindre (nom du fichier simulé)</label>
+      <input id="m-doc" placeholder="ex: certificat_scolarite_2026.pdf">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="Admin.closeModal()">Annuler</button>
+        <button class="btn-primary" onclick="Admin.saveTraitement()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="../js/i18n.js"></script><script src="../js/data.js"></script>
+<script src="../js/auth.js"></script><script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script>Admin.protect(); Admin.renderHeader(); Admin.initFilters(); Admin.renderDemandes();</script>
+</body></html>

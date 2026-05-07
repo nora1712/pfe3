@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Nouvelle demande</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/espace.css">
+<link rel="stylesheet" href="../css/rtl.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="container espace">
+  <h1 data-i18n="etu.new.title">Soumettre une nouvelle demande</h1>
+  <form id="form-demande" class="form-card">
+    <label data-i18n="etu.new.type">Type de document</label>
+    <select id="type" required>
+      <option value="">--</option>
+      <option>Certificat de scolarité</option>
+      <option>Relevé de notes</option>
+      <option>Attestation de réussite</option>
+      <option>Diplôme provisoire</option>
+      <option>Attestation d'inscription</option>
+      <option>Convention de stage</option>
+    </select>
+    <label data-i18n="etu.new.sem">Semestre concerné (le cas échéant)</label>
+    <select id="sem"><option value="">--</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select>
+    <label data-i18n="etu.new.copies">Nombre de copies</label>
+    <input type="number" id="copies" min="1" max="5" value="1">
+    <label data-i18n="etu.new.motif">Motif de la demande</label>
+    <textarea id="motif" rows="4" required></textarea>
+    <label class="check"><input type="checkbox" required> <span data-i18n="etu.new.cert">Je certifie l'exactitude des informations fournies.</span></label>
+    <button type="submit" class="btn-primary" data-i18n="etu.new.submit">Soumettre la demande</button>
+  </form>
+</main>
+<script src="../js/i18n.js"></script><script src="../js/data.js"></script>
+<script src="../js/auth.js"></script><script src="../js/main.js"></script>
+<script src="../js/etudiant.js"></script>
+<script>
+Etudiant.protect(); Etudiant.renderHeader();
+form_demande.onsubmit = e => {
+  e.preventDefault();
+  Etudiant.submitDemande({type:type.value, semestre:sem.value, copies:copies.value, motif:motif.value});
+  alert(I18n.t('etu.new.ok')||'Demande soumise avec succès. Numéro attribué.');
+  location.href='mes-demandes.html';
+};
+</script>
+</body>
+</html>
